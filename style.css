@@ -1,0 +1,227 @@
+body {
+  margin: 50px;
+  padding: 0;
+  font-family: Arial, sans-serif;
+  background-color: #171717;
+  color: #ffffff;
+}
+
+
+header nav ul {
+  list-style-type: none;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  background-color: #ffffff09;
+  border-radius: 5px;
+}
+
+header nav ul li {
+  float: left;
+}
+
+header nav ul li a {
+  display: block;
+  color: white;
+  text-align: center;
+  padding: 14px 16px;
+  text-decoration: none;
+}
+
+header nav ul li a:hover {
+  background-color: #db0000;
+}
+
+main h2 {
+  text-align: center;
+  font-size: 2em;
+  margin-top: 50px;
+}
+
+.films {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  background-color: rgba(255, 255, 255, 0.018);
+  padding: 20px;
+  border-radius: 5px;
+}
+
+.films article:hover {
+  transform: scale(1.05);
+}
+
+.films img {
+  width: 300px;
+  height: 400px;
+  object-fit: cover;
+  border-radius: 5px;
+}
+
+h3 {
+  font-size: 0.9em;
+}
+
+.series {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  background-color: rgba(255, 255, 255, 0.018);
+  padding: 20px;
+  border-radius: 5px;
+}
+
+.series article:hover {
+  transform: scale(1.05);
+}
+
+.series img {
+  width: 300px;
+  height: 400px;
+  object-fit: cover;
+  border-radius: 5px;
+}
+
+.animes {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  background-color: rgba(255, 255, 255, 0.018);
+  padding: 20px;
+  border-radius: 5px;
+}
+
+.animes article:hover {
+  transform: scale(1.05);
+}
+
+.animes img {
+  width: 300px;
+  height: 400px;
+  object-fit: cover;
+  border-radius: 5px;
+}
+
+main h4 {
+  text-align: center;
+  margin-top: 80px;
+  font-size: 2em;
+}
+
+.documentaires {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  background-color: rgba(255, 255, 255, 0.018);
+  padding: 20px;
+  border-radius: 5px;
+}
+
+.documentaires article:hover {
+  transform: scale(1.05);
+}
+
+.documentaires img {
+  width: 300px;
+  height: 400px;
+  object-fit: cover;
+  border-radius: 5px;
+}
+
+.time {
+  margin-top: 10px;
+  font-size: 0.9em;
+  color: #bbbbbb;
+}
+
+
+
+.pricing {
+  display: flex;
+  justify-content: center;
+  gap: 2rem;
+  background-image: url("/images/fond_.png");
+  background-size: cover;
+  padding: 3rem;
+}
+
+.plan {
+  background: white;
+  border-radius: 10px;
+  padding: 2rem;
+  text-align: center;
+  width: 250px;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+.plan h3 {
+  color: rgb(218, 32, 32);
+  font-size: 1.2rem;
+  margin-bottom: 0.5rem;
+}
+
+.plan .price {
+  font-weight: bold;
+  margin-bottom: 1rem;
+}
+
+.plan ul {
+  list-style: none;
+  padding: 0;
+  text-align: left;
+  margin-bottom: 1.5rem;
+}
+
+.plan ul li {
+  color: #171717;
+  text-align: left;
+  margin-bottom: 1.5rem;
+}
+
+.btn {
+  display: inline-block;
+  background-color: #db0000;
+  color: white;
+  padding: 0.5rem 1rem;
+  border-radius: 5px;
+  text-decoration: none;
+}
+
+.btn:hover {
+  background-color: darkred;
+}
+
+.details {
+  display: flex;
+  gap: 20px;
+  margin-top: 50px;
+}
+
+.details img {
+  width: 300px;
+  height: 400px;
+  object-fit: cover;
+  border-radius: 5px;
+}
+
+
+
+
+
+
+
+.parent {
+display: grid;
+grid-template-columns: repeat(6, 1fr);
+grid-template-rows: repeat(5, 1fr);
+grid-column-gap: 0px;
+grid-row-gap: 0px;
+}
+
+.div1 { grid-area: 1 / 1 / 6 / 3; }
+.div2 { grid-area: 1 / 3 / 6 / 5; }
+.div3 { grid-area: 1 / 5 / 6 / 7; }
+
+.parent {
+  margin-top: 45px;
+}
