@@ -32,10 +32,11 @@ header nav ul li a:hover {
   background-color: #db0000;
 }
 
-main h2 {
+h2 {
   text-align: center;
   font-size: 2em;
   margin-top: 50px;
+  text-decoration: underline;
 }
 
 .films-container {
@@ -68,19 +69,20 @@ main h2 {
 }
 
 
-
 .pricing {
+  margin-top: 13px;
   display: flex;
   justify-content: center;
   gap: 2rem;
   background-image: url("/images/fond_.png");
+  border-radius: 5px;
   background-size: cover;
   padding: 3rem;
 }
 
 .plan {
   background: white;
-  border-radius: 10px;
+  border-radius: 5px;
   padding: 2rem;
   text-align: center;
   width: 250px;
