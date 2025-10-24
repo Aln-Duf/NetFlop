@@ -98,6 +98,7 @@ h2 {
 .plan .price {
   font-weight: bold;
   margin-bottom: 1rem;
+  color: rgb(9, 193, 9);
 }
 
 .plan ul {

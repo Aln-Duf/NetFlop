@@ -1,191 +1,133 @@
+// Récupère les paramètres de l'URL (ex : ?id=film_1&type=film)
 function getUrlParams() {
-    let params = new URLSearchParams(window.location.search)
-        return{
-            id: params.get('id'),
-            type: params.get('type')
-    }
+  let params = new URLSearchParams(window.location.search);
+  return {
+    id: params.get("id"), // récupère l'ID du film/serie/etc
+    type: params.get("type"), // récupère le type (film, serie, documentaire...)
+  };
 }
-
-function chercherItemParType(xmlDoc, itemId, itemType) {
-    //on va rechercher l'element dans notre xml par son type (films, series, etc...)
-    let items = xmlDoc.getElementsByTagName(itemType);
-    
-    // Parcours la listes des items
-
-    for (let i = 0; i < items.length; i++) {
-        let item = items[i];
-        
-        // on verifie si item a un attribut id
-        if (item.hasAttribute('id') && item.getAttribute('id') === itemId) {
-          return item;
-        }
+// Cherche dans le JSON l'élément correspondant à l'ID et au type
+function chercherItemParType(data, itemId, itemType) {
+  // Table qui mappe le type en JSON et son tableau
+  let categoryMap = {
+    film: { categorie: "films", tableau: data.netflop.films.film },
+    serie: { categorie: "series", tableau: data.netflop.series.serie },
+    documentaire: {categorie: "documentaires", tableau: data.netflop.documentaires.documentaire,
+    },
+    manga: { categorie: "mangas", tableau: data.netflop.mangas.manga },
+    anime: { categorie: "animes", tableau: data.netflop.animes.anime },
+    show: { categorie: "shows", tableau: data.netflop.shows.show },
+    concert: {
+      categorie: "concerts",
+      tableau: data.netflop.concerts.concert,
     }
-    return null;
-}
+  };
+  let config = categoryMap[itemType]; // récupère le tableau correspondant au type
+  if (!config) {
+    console.error("Type non reconnu :", itemType);
+    return null; // si le type n'existe pas, on arrête
+  }
+  let tableau = config.tableau;// Récupère le tableau correspondant au type
 
+  if (Array.isArray(tableau)) { // Si c’est un tableau
+    // parcourt tous les éléments
+    for (let i = 0; i < tableau.length; i++) {// Pour chaque élément
+      if (tableau[i].id === itemId) {// Si l’ID correspond
+        return tableau[i]; // retourne l'objet trouvé
+      }
+    }
+  }
+  return null; // si aucun élément trouvé
+}
+// Charge le JSON et affiche le détail
 function chargerItemDetail() {
-  // creer un nouvele objet XMLHttpRequest
-  let params = getUrlParams();
+  let params = getUrlParams(); // récupère id et type dans l'URL
   let itemId = params.id;
   let itemType = params.type;
+  console.log("ID :", itemId, "Type :", itemType);// Affiche les paramètres
+  // Création d'une requête HTTP pour charger le JSON
   let xhr = new XMLHttpRequest();
-
-  // configurer une requete
-  // utiliser la methode 'GET' = pour récuper des données
-  // le nom du fichiers a charger
-  // - true = requete asynchrone (ne bloque pas le navigateur et l'execution du code)
-  xhr.open("GET", "netflop.xml", true);
-
-  // définir le gestionnaire d'evenement pour le chargement
+  xhr.open("GET", "netflop.json", true); // true = asynchrone
   xhr.onload = function () {
-    // vérification si la requete réussi
-    // status 200 = OK (succès)
-
     if (xhr.status === 200) {
-      // parse le XML avec DOMParser
-      // on crée une instance de DOMParser
-      let parser = new DOMParser();
-      // Parse le texte XML reçu et convertir en document XML
-      let xmlDoc = parser.parseFromString(xhr.responseText, "text/xml");
-
-      // Afficher les différentes catégories
-     let item = chercherItemParType(xmlDoc, itemId,itemType);
-     afficherDetail(item);
-
-     console.log(item);
-
-      //console.log(xmlDoc);
+      // JSON reçu avec succès
+      let data = JSON.parse(xhr.responseText); // transforme le JSON en objet JS
+      let item = chercherItemParType(data, itemId, itemType); // cherche l'élément
+      console.log("Élément trouvé :", item);
+      afficherDetail(item); // affiche le détail sur la page
     } else {
-      console.error("erreur lors du chargement du fichier XML");
-     
+      console.error("Erreur lors du chargement du fichier JSON");
     }
   };
-
-  // gérer les erreurs réseau
   xhr.onerror = function () {
-    console.error("erreur réseau lors du chargement du fichier xml");
-    alert("Impossible de charger les données. Vérifier votre connexion !");
+    console.error("Erreur réseau lors du chargement du fichier JSON");
+    alert("Impossible de charger les données. Vérifiez votre connexion !");
   };
-  // envoyer la requete
-  xhr.send();
+  xhr.send(); // envoie la requête
 }
-
+// Affiche le détail de l'élément dans le DOM
 function afficherDetail(item) {
-  // creer le contenaur de la carte
-  // creer une div pour la carte
+  if (!item) { // Si aucun élément trouvé
+    console.error("Aucun élément à afficher");
+    return;
+  }
+  // Création de la carte
   let card = document.createElement("div");
   card.className = "card";
-
-  // extraire du XML
-
-  // recuperer le nom depuis la balise <nom>
-  let nom = item.getElementsByTagName("nom")[0].textContent;
-
-  // recuperer le genre depuis la balise <genre>
-  let genre = item.getElementsByTagName("genre")[0].textContent;
-
-  // recuperer le réalisateur depuis la balise <realisateur>
-  let realisateur = item.getElementsByTagName("realisateur")[0].textContent;
-
-  // recuperer la date de sortie de puis la balise  <dateSortie>
-  let dateSortie = item.getElementsByTagName("dateSortie")[0].textContent;
-
-  // recuperer le résumé depuis la balise <resumer>
-  // trim() = supprimer les espaces au début et à la fin
-  let resumer = item.getElementsByTagName("resumer")[0].textContent.trim();
-
-  // recuperer l'url de l'image depuis la base <url>
-  let url = item.getElementsByTagName("url")[0].textContent;
-
-  // creer un element img pour afficher l'image
+  // Image
   let img = document.createElement("img");
-
-
-
-  // définir la source de l'image
-  img.src = url;
-  img.alt = nom;
+  img.src = item.url;
+  img.alt = item.nom;
   img.className = "card-image";
-
-  // creer  le conteneur pour les informations
-  // creer une div pour contenir toutes les informations textuelles
+  // Conteneur pour les infos texte
   let infoDiv = document.createElement("div");
   infoDiv.className = "card-info";
-
-  // creer le titre
-  // creer un element h3 pour titre
+  // Titre
   let titreElement = document.createElement("h3");
-  titreElement.textContent = nom;
-
-  // creer l'element genre
-  // creer un paragraphe pour le genre
-
+  titreElement.textContent = item.nom;
+  // Genre
   let genreElement = document.createElement("p");
-  // innerHTML permet d'inserer du html
-  genreElement.innerHTML = "<strong>Genre: </strong>" + genre;
-
-  // creer l'element realisateur
-  // creer un paragraphe pour le realisateur
+  genreElement.innerHTML = "<strong>Genre: </strong>" + item.genre;
+  // Réalisateur
   let realisateurElement = document.createElement("p");
-  realisateurElement.innerHTML = "<strong>Realisateur: </strong>" + realisateur;
-
-  // creer l'element date de sortie
-  // creer un paragraphe pour la date de sortie
+  realisateurElement.innerHTML =
+    "<strong>Réalisateur: </strong>" + item.realisateur;
+  // Date de sortie
   let dateElement = document.createElement("p");
-  dateElement.innerHTML = "<strong>Date de sortie: </strong>" + dateSortie;
-
-  // creer le conteneur du resumé
-  // creer une div pour contenir le résumé et le bouton
+  dateElement.innerHTML = "<strong>Date de sortie: </strong>" + item.dateSortie;
+  // Résumé
   let resumeContainer = document.createElement("div");
   resumeContainer.className = "resume-container";
-
-  // creer l'element résumé
-  // creer le paragraphe pour le résumé
   let resumerElement = document.createElement("p");
   resumerElement.className = "resume";
-  resumerElement.innerHTML = "<strong>Résumé: </strong>" + resumer;
-
-  // ajouter le résumé au conteneur
+  resumerElement.innerHTML = "<strong>Résumé: </strong>" + item.resumer;
   resumeContainer.appendChild(resumerElement);
-
-  // verifier si le résumé dépasse 4 lignes
-  // on utiliser le setTimeout pour laisser le dom se mettre à jour
-  // permettre aussi de mesurer la hauteur réelle
-
-  // assembler tous les elements
-  // ajouter tous les elements au conteneur d'informations
+  // Assemble tout dans infoDiv
   infoDiv.appendChild(titreElement);
   infoDiv.appendChild(genreElement);
   infoDiv.appendChild(realisateurElement);
   infoDiv.appendChild(dateElement);
   infoDiv.appendChild(resumeContainer);
-
-  // on ajoute l'image et les informations à la carte
+  // Assemble la carte
   card.appendChild(img);
   card.appendChild(infoDiv);
-
-
-let itemId = item.getAttribute('id');
-console.log("id = ", itemId);
- 
-// Récupérer le nom de la balise XML pour déterminer la catégorie
-let itemType = item.tagName.toLowerCase();  
-
- 
-// Vérifier que l'id existe avant de rendre la card cliquable
-
-
-
-
-
-
-
-
-
-let maDiv = document.getElementById('detail');
-maDiv.appendChild(card);
-  // on retourne la carte complete
- // return card;
+  // Ajoute la carte dans le DOM
+  let maDiv = document.getElementById("detail"); // Récupère le conteneur
+  maDiv.innerHTML = ""; // vide le contenu précédent
+  maDiv.appendChild(card); // Ajoute la carte
 }
+// Appel principal pour charger et afficher l'élément
+chargerItemDetail();
 
-console.log(chargerItemDetail());
+/*
+Changement	Pourquoi / effet
+Suppression de getElementsByTagName	On accède directement aux propriétés JSON
+(item.nom, item.genre, etc.)
+Correction de categoryMap	Les clés doivent correspondre exactement à ton JSON 
+(serie, manga, anime, show, concert)
+Ajout de vérification if (!item)	Pour éviter les erreurs si l’ID ou le type est introuvable
+Nettoyage du conteneur #detail avant ajout	maDiv.innerHTML = "";
+pour éviter d’empiler 
+plusieurs cartes
+Consolidation des appels	chargerItemDetail() est appelé une seule fois à la fin
+Petits console.log pour debug	Affiche ID, type et l’élément trouvé, pour faciliter le suivi */
